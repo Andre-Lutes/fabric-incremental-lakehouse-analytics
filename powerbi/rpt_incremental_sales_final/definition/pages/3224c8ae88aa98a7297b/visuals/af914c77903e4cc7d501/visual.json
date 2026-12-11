@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "af914c77903e4cc7d501",
+  "position": {
+    "x": 20,
+    "y": 470,
+    "z": 5000,
+    "width": 1240,
+    "height": 230,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ingestion_control"
+                    }
+                  },
+                  "Property": "source_file"
+                }
+              },
+              "queryRef": "ingestion_control.source_file",
+              "nativeQueryRef": "Source file",
+              "active": true,
+              "displayName": "Source file"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ingestion_control"
+                    }
+                  },
+                  "Property": "total_raw_records"
+                }
+              },
+              "queryRef": "ingestion_control.total_raw_records",
+              "nativeQueryRef": "Raw records",
+              "active": true,
+              "displayName": "Raw records"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ingestion_control"
+                    }
+                  },
+                  "Property": "distinct_orders"
+                }
+              },
+              "queryRef": "ingestion_control.distinct_orders",
+              "nativeQueryRef": "Distinct orders",
+              "active": true,
+              "displayName": "Distinct orders"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ingestion_control"
+                    }
+                  },
+                  "Property": "first_ingestion_time"
+                }
+              },
+              "queryRef": "ingestion_control.first_ingestion_time",
+              "nativeQueryRef": "First ingestion",
+              "active": true,
+              "displayName": "First ingestion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ingestion_control"
+                    }
+                  },
+                  "Property": "last_ingestion_time"
+                }
+              },
+              "queryRef": "ingestion_control.last_ingestion_time",
+              "nativeQueryRef": "Last ingestion",
+              "active": true,
+              "displayName": "Last ingestion"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ingestion_control"
+                  }
+                },
+                "Property": "source_file"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'File-Level Ingestion Audit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

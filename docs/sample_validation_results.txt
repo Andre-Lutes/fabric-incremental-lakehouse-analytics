@@ -1,0 +1,24 @@
+{
+  "files": {
+    "sales_day_01.csv": 100,
+    "sales_day_02.csv": 105,
+    "sales_day_03.csv": 106,
+    "sales_day_04.csv": 5,
+    "sales_day_05.csv": 1
+  },
+  "raw": 317,
+  "valid": 310,
+  "rejected": 7,
+  "deduplicated": 53,
+  "final": 257,
+  "status": {
+    "Paid": 116,
+    "Cancelled": 69,
+    "Pending": 72
+  },
+  "gross": "1184835.24",
+  "discount": "91515.84",
+  "net": "1093319.40",
+  "paid_revenue": "508684.11"
+}
+All fixed-sample checks passed.

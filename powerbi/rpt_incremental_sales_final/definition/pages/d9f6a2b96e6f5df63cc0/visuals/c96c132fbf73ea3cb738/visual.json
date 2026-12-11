@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c96c132fbf73ea3cb738",
+  "position": {
+    "x": 780,
+    "y": 360,
+    "z": 10000,
+    "width": 480,
+    "height": 340,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_summary"
+                    }
+                  },
+                  "Property": "metric"
+                }
+              },
+              "queryRef": "data_quality_summary.metric",
+              "nativeQueryRef": "Metric",
+              "active": true,
+              "displayName": "Metric"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_summary"
+                    }
+                  },
+                  "Property": "total"
+                }
+              },
+              "queryRef": "data_quality_summary.total",
+              "nativeQueryRef": "Records",
+              "active": true,
+              "displayName": "Records"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "data_quality_summary"
+                  }
+                },
+                "Property": "metric"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quality Control — Record Counts'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

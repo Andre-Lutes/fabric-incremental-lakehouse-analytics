@@ -1,0 +1,11 @@
+expression 'DirectLake - lh_incremental_sales' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/YOUR_WORKSPACE_ID/YOUR_LAKEHOUSE_ID", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 93f0bc95-8d1b-404c-a886-2e49245d22ed
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[bronze].[incremental_sales]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[gold].[revenue_by_status]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[gold].[daily_revenue]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[silver].[sales_clean]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[silver].[rejected_sales]"}},"objectType":"Table"}]
+

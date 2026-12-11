@@ -1,0 +1,132 @@
+{
+  "name": "Fabric Analytics - Corporate Theme",
+  "dataColors": [
+    "#008272",
+    "#2674B8",
+    "#D6A344",
+    "#C65A5A",
+    "#142D43",
+    "#7295A8",
+    "#64748B",
+    "#64B5A7"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#142D43",
+  "tableAccent": "#008272",
+  "good": "#008272",
+  "neutral": "#D6A344",
+  "bad": "#C65A5A",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 25,
+      "color": "#142D43"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#142D43"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#475569"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#142D43"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "*": [
+          {
+            "displayUnits": 1,
+            "labelDisplayUnits": 1,
+            "titleDisplayUnits": 1,
+            "detailDisplayUnits": 1,
+            "valueDisplayUnits": 1,
+            "secLabelDisplayUnits": 1,
+            "titleLabelDisplayUnits": 1
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE5ED"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#142D43"
+              }
+            },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F1F5F9"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F1F5F9"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "*": [
+          {
+            "$id": "default",
+            "displayUnits": 1,
+            "labelDisplayUnits": 1,
+            "titleDisplayUnits": 1,
+            "detailDisplayUnits": 1,
+            "valueDisplayUnits": 1,
+            "secLabelDisplayUnits": 1,
+            "titleLabelDisplayUnits": 1,
+            "paddingUniform": 8
+          }
+        ]
+      }
+    }
+  }
+}

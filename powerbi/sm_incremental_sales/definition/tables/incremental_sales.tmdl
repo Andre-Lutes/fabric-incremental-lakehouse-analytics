@@ -1,0 +1,262 @@
+table incremental_sales
+	lineageTag: 258629d7-1172-43ac-a77e-8164c5d9f9b9
+	sourceLineageTag: [silver].[incremental_sales]
+
+	measure 'Total Orders' = DISTINCTCOUNT('incremental_sales'[order_id])
+		formatString: 0
+		lineageTag: 479461b8-f177-494c-9261-076ef5404073
+
+		changedProperty = Name
+
+	measure 'Average Ticket' =
+			
+			DIVIDE(
+			    [Paid Revenue],
+			    [Paid Orders],
+			    0
+			)
+		formatString: 0.00
+		lineageTag: b9266bc4-db0b-44ec-910e-a5e355a360e8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Cancelled Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    KEEPFILTERS('incremental_sales'[payment_status] = "Cancelled")
+			)
+		formatString: 0
+		lineageTag: 2b713479-51dc-4269-ad86-6b208147edf7
+
+		changedProperty = Name
+
+	measure 'Gross Sales' =
+			
+			SUM('incremental_sales'[gross_sales])
+		formatString: 0.00
+		lineageTag: a3fe6a2d-fe77-411a-b8b7-f1e6a46f85bc
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Net Sales' =
+			
+			SUM('incremental_sales'[net_sales])
+		formatString: 0.00
+		lineageTag: 3f709124-2b85-40ba-81ce-828ea6e62d4c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Paid Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    KEEPFILTERS('incremental_sales'[payment_status] = "Paid")
+			)
+		formatString: 0
+		lineageTag: 7cc74ae5-3579-437d-9609-5b7c0f77258b
+
+		changedProperty = Name
+
+	measure 'Paid Revenue' =
+			
+			CALCULATE(
+			    [Net Sales],
+			    KEEPFILTERS('incremental_sales'[payment_status] = "Paid")
+			)
+		formatString: 0.00
+		lineageTag: 4f56d224-f6c6-425d-8b1d-241c195363fc
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Payment Rate' =
+			
+			DIVIDE(
+			    [Paid Orders],
+			    [Total Orders],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9a34ab0f-c412-4243-bfd1-2010edc9bae7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Pending Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    KEEPFILTERS('incremental_sales'[payment_status] = "Pending")
+			)
+		formatString: 0
+		lineageTag: 3e9a5806-09b7-43e8-9d6a-1f68418308fd
+
+		changedProperty = Name
+
+	measure 'Total Discount' =
+			
+			SUM('incremental_sales'[discount_value])
+		formatString: 0.00
+		lineageTag: a34beebb-902d-4fbd-a478-a3e4ec8898c7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column order_id
+		dataType: string
+		lineageTag: b789cc97-3e58-4046-a368-e187792bfb70
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 096cf2bb-5043-4e4c-8fbd-7542a9d7975f
+		sourceLineageTag: order_date
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: eef5b8b7-eacb-4319-8a61-845d2f6f3076
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 47cdb562-40ca-4bb1-bb70-aeaf36048b0d
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f74a5f1a-d7cc-49f0-9b9c-814af1e24a5d
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 5a9e5dac-a0ce-40d2-83f8-db2d191827b0
+		sourceLineageTag: unit_price
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 3952951d-93a8-49a9-b1e7-bf7143d0c126
+		sourceLineageTag: discount
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column payment_status
+		dataType: string
+		lineageTag: f5ff6913-89ae-4296-8aa3-8332641e7b16
+		sourceLineageTag: payment_status
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 25ed197f-6bca-4313-b85e-6a4b16582092
+		sourceLineageTag: updated_at
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 381780fe-7422-49fb-9f33-9d6e810623a5
+		sourceLineageTag: ingestion_date
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: 728a8964-9273-4482-afb4-6556dbfdbf7a
+		sourceLineageTag: source_file
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales
+		dataType: double
+		lineageTag: 6c3b60da-7f7f-4c2e-8e48-d2bf82dd8f30
+		sourceLineageTag: gross_sales
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_value
+		dataType: double
+		lineageTag: 8ae0d6a3-99ab-4eed-8798-18a73f05be10
+		sourceLineageTag: discount_value
+		summarizeBy: sum
+		sourceColumn: discount_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_sales
+		dataType: double
+		lineageTag: d39655b2-31ca-4724-8187-f0b26a0e0192
+		sourceLineageTag: net_sales
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition incremental_sales = entity
+		mode: directLake
+		source
+			entityName: incremental_sales
+			schemaName: silver
+			expressionSource: 'DirectLake - lh_incremental_sales'
+

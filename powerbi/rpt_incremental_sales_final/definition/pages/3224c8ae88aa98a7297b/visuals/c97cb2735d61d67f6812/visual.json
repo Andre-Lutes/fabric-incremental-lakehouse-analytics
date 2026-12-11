@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c97cb2735d61d67f6812",
+  "position": {
+    "x": 20,
+    "y": 108,
+    "z": 2000,
+    "width": 612,
+    "height": 110,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ingestion_control"
+                    }
+                  },
+                  "Property": "Files Processed"
+                }
+              },
+              "queryRef": "ingestion_control.Files Processed",
+              "nativeQueryRef": "Files Processed"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

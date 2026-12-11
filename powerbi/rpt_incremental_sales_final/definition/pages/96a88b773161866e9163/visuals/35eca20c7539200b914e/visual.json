@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "35eca20c7539200b914e",
+  "position": {
+    "x": 334,
+    "y": 108,
+    "z": 3000,
+    "width": 298,
+    "height": 110,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incremental_sales"
+                    }
+                  },
+                  "Property": "Paid Revenue"
+                }
+              },
+              "queryRef": "incremental_sales.Paid Revenue",
+              "nativeQueryRef": "Paid Revenue"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

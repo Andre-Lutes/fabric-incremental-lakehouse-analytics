@@ -1,0 +1,32 @@
+// Execute in the semantic model DAX query view.
+// Reconstructed validation query using the exported measure names.
+EVALUATE
+ROW (
+    "Total Orders", [Total Orders],
+    "Paid Orders", [Paid Orders],
+    "Pending Orders", [Pending Orders],
+    "Cancelled Orders", [Cancelled Orders],
+    "Gross Sales", [Gross Sales],
+    "Total Discount", [Total Discount],
+    "Net Sales", [Net Sales],
+    "Paid Revenue", [Paid Revenue],
+    "Payment Rate", [Payment Rate],
+    "Average Ticket", [Average Ticket],
+    "Rounding Difference", ROUND([Gross Sales]-[Total Discount]-[Net Sales],6)
+)
+
+EVALUATE
+ROW (
+    "Raw Records", [Raw Records],
+    "Valid Records", [Valid Records],
+    "Rejected Records", [Rejected Records],
+    "Deduplicated Records", [Deduplicated Records],
+    "Final Records", [Final Records],
+    "Rejection Rate", [Rejection Rate],
+    "Data Validity Rate", [Data Validity Rate],
+    "Files Processed", [Files Processed],
+    "Ingested Records", [Ingested Records]
+)
+
+EVALUATE 'ingestion_control'
+ORDER BY 'ingestion_control'[source_file]

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "99f5788f7d83df76c9f9",
+  "position": {
+    "x": 438,
+    "y": 574,
+    "z": 9000,
+    "width": 402,
+    "height": 126,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "incremental_sales"
+                    }
+                  },
+                  "Property": "Total Discount"
+                }
+              },
+              "queryRef": "incremental_sales.Total Discount",
+              "nativeQueryRef": "Total Discount"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

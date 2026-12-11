@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "afce71a45e0bd3e8a9b3",
+  "position": {
+    "x": 20,
+    "y": 234,
+    "z": 4000,
+    "width": 1240,
+    "height": 220,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ingestion_control"
+                    }
+                  },
+                  "Property": "source_file"
+                }
+              },
+              "queryRef": "ingestion_control.source_file",
+              "nativeQueryRef": "source_file",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ingestion_control"
+                        }
+                      },
+                      "Property": "total_raw_records"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ingestion_control.total_raw_records)",
+              "nativeQueryRef": "total_raw_records"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ingestion_control"
+                  }
+                },
+                "Property": "source_file"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Raw Records by Source File'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

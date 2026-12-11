@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4a6b9e946c0dd0c7e5f5",
+  "position": {
+    "x": 856,
+    "y": 234,
+    "z": 8000,
+    "width": 402,
+    "height": 110,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_quality_summary"
+                    }
+                  },
+                  "Property": "Deduplicated Records"
+                }
+              },
+              "queryRef": "data_quality_summary.Deduplicated Records",
+              "nativeQueryRef": "Deduplicated Records"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

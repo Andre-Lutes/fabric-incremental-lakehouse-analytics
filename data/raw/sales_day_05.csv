@@ -1,0 +1,2 @@
+order_id,order_date,customer_id,product_id,quantity,unit_price,discount,payment_status,updated_at
+O00001,2025-01-05,C00495,P0015,2,465.23,0.15,Paid,2025-02-02 10:02:00

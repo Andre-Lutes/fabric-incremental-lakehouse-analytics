@@ -1,0 +1,92 @@
+table data_quality_summary
+	lineageTag: 7e89b4e2-76ff-4c9b-8ba8-516b9366c6b2
+	sourceLineageTag: [gold].[data_quality_summary]
+
+	measure 'Raw Records' = ```
+			
+			        CALCULATE(
+			            SUM('data_quality_summary'[total]),
+			            'data_quality_summary'[metric] = "Raw records in Bronze"
+			        )
+			```
+		formatString: 0
+		lineageTag: eb3392d6-c5cb-44ea-b88d-9da5ebd3eb9c
+
+	measure 'Rejected Records' = ```
+			
+			        CALCULATE(
+			            SUM('data_quality_summary'[total]),
+			            'data_quality_summary'[metric] = "Rejected records"
+			        )
+			```
+		formatString: 0
+		lineageTag: c6680489-867b-4b1f-b4f2-8a99ce59b9ce
+
+	measure 'Final Records' = ```
+			
+			        CALCULATE(
+			            SUM('data_quality_summary'[total]),
+			            'data_quality_summary'[metric] = "Final records in Silver"
+			        )
+			```
+		formatString: 0
+		lineageTag: 530056c2-d10f-4e05-b263-0af8b9acaf85
+
+	measure 'Valid Records' = ```
+			
+			        [Raw Records] - [Rejected Records]
+			```
+		formatString: 0
+		lineageTag: 9c48008b-ab66-40b0-b25d-8bcbd38343a1
+
+	measure 'Deduplicated Records' = ```
+			
+			        [Valid Records] - [Final Records]
+			```
+		formatString: 0
+		lineageTag: 740ed6d1-4125-44f5-8e02-14cbe8fb0770
+
+	measure 'Rejection Rate' = ```
+			
+			        DIVIDE([Rejected Records], [Raw Records], 0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4061f5c3-f0ad-4b54-afc9-01b8978559ad
+
+		changedProperty = FormatString
+
+	measure 'Data Validity Rate' = ```
+			
+			        DIVIDE([Valid Records], [Raw Records], 0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c24dfb0d-c421-4775-bb5c-8e57342ecf74
+
+		changedProperty = FormatString
+
+	column metric
+		dataType: string
+		lineageTag: 4239218b-0e3c-4d67-9792-78df711a5160
+		sourceLineageTag: metric
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f575af8-d625-4d87-a4c3-f1a87c6e79ad
+		sourceLineageTag: total
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_quality_summary = entity
+		mode: directLake
+		source
+			entityName: data_quality_summary
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_incremental_sales'
+

@@ -1,0 +1,19 @@
+digraph architecture {
+ graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.36", ranksep="0.39", fontname="DejaVu Sans", labelloc=t, label="MICROSOFT FABRIC | INCREMENTAL SALES LAKEHOUSE", fontsize=20, fontcolor="#142D43"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#CBD5E1", fontcolor="#142D43", margin="0.22,0.13"];
+ edge [color="#64748B", arrowsize=.75, fontname="DejaVu Sans", fontsize=10];
+ raw [label="OneLake | Files/raw\n5 immutable CSV files", fillcolor="#F1F5F9"];
+ bronze [label="BRONZE | Delta Lake\n317 raw records · append new files", fillcolor="#F8E6D4", color="#B87943"];
+ silver [label="SILVER | PySpark + Delta\n310 valid rows → 257 unique orders\nLatest valid version + financial rules", fillcolor="#E2E8F0"];
+ reject [label="Quarantine\n7 rejected rows", fillcolor="#FCE8E8", color="#C65A5A"];
+ gold [label="GOLD | Delta aggregates\nDaily revenue · payment status\nQuality summary · ingestion control", fillcolor="#FFF3D5",color="#D6A344"];
+ model [label="Direct Lake semantic model\nSilver detail + two Gold control tables\n19 DAX measures", fillcolor="#DDF3EE", color="#008272"];
+ report [label="Power BI | PBIR + REST API\nSales Overview · Data Quality\nPipeline Monitoring", fillcolor="#142D43",fontcolor="white",color="#142D43"];
+ orchestrate [label="Data Factory\nScheduled notebook execution\nFabric Monitor run history", fillcolor="#E7F3F6",color="#008272"];
+ raw -> bronze -> silver -> gold -> model -> report;
+ silver -> reject [label="quality rules"];
+ silver -> model [label="order detail", constraint=false];
+ orchestrate -> bronze [style=dashed,label="orchestrates"];
+ orchestrate -> gold [style=dashed, constraint=false];
+ {rank=same; silver; reject} {rank=same; bronze; orchestrate}
+}

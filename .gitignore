@@ -1,0 +1,18 @@
+# Private backups, credentials and local artifacts
+*.zip
+*.pbix
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*private_backup*
+**/exports/
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.pyc
+.venv/
+.vscode/
+.DS_Store
+Thumbs.db

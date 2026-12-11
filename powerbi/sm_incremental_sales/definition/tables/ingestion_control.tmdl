@@ -1,0 +1,74 @@
+table ingestion_control
+	lineageTag: fa3d420d-8907-4812-8acd-fc045631b9a3
+	sourceLineageTag: [gold].[ingestion_control]
+
+	measure 'Files Processed' = ```
+			
+			        DISTINCTCOUNT('ingestion_control'[source_file])
+			```
+		formatString: 0
+		lineageTag: cc8b260c-a4d8-436a-84aa-a31cd74cd9f8
+
+	measure 'Ingested Records' = ```
+			
+			        SUM('ingestion_control'[total_raw_records])
+			```
+		formatString: 0
+		lineageTag: 288ff06d-0d23-4967-beb6-6e767b4a780b
+
+	column source_file
+		dataType: string
+		lineageTag: 2f957018-7ebc-4d79-b4e7-40f8580a1471
+		sourceLineageTag: source_file
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_raw_records
+		dataType: int64
+		formatString: 0
+		lineageTag: a6bda200-6b37-4343-b558-342fe1c2a2e7
+		sourceLineageTag: total_raw_records
+		summarizeBy: sum
+		sourceColumn: total_raw_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: d59a768d-1ca6-41f7-bf96-1ae5772d8efe
+		sourceLineageTag: distinct_orders
+		summarizeBy: sum
+		sourceColumn: distinct_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_ingestion_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d81265ad-981f-481d-bb4e-2b2efefc9616
+		sourceLineageTag: first_ingestion_time
+		summarizeBy: none
+		sourceColumn: first_ingestion_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_ingestion_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e53696be-c320-464b-a425-e7fb662bea8f
+		sourceLineageTag: last_ingestion_time
+		summarizeBy: none
+		sourceColumn: last_ingestion_time
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ingestion_control = entity
+		mode: directLake
+		source
+			entityName: ingestion_control
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_incremental_sales'
+
